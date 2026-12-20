@@ -3,7 +3,7 @@
     "name": "Xenia",
     "className": "XeniaEmulator",
 
-    "exe": "xenia_canary.exe",
+    "exe": "xenia_edge.exe",
     "dir": "C:\\Emulators\\Xenia\\",
 
     "requireFullscreen": true,
