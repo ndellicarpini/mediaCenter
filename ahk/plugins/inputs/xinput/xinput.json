@@ -3,7 +3,7 @@
     "name": "Xbox Controller",
     "className": "XInputDevice",
 
-    "enabled": false,
+    "enabled": true,
     "maxConnected": 4,
     "vibration": true,
 

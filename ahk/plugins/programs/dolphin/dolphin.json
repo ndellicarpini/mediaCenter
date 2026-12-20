@@ -31,7 +31,7 @@
     "pauseHotkey": "{F10}",
     "saveStateHotkey": ["{Shift down}", "{F1}", "{Shift up}"],
     "loadStateHotkey": "{F1}",
-    "resetHotkey": "-",
-    "fastForwardHotkey": "=",
+    "resetHotkey": "r",
+    "fastForwardHotkey": "{Tab}",
     "fastForwardHold": true
 }

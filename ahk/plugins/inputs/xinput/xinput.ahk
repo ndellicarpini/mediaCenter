@@ -17,12 +17,12 @@ class XInputDevice extends Input {
     }
 
     static destroy() {
-        global globalInputStatus
+        ; global globalInputStatus
 
-        xinputControllers := globalInputStatus["xinput"]
-        if (xinputControllers.Length > 0) {
-            DllFreeLib(xinputControllers[1]["initResults"]["dllLibPtr"])
-        }
+        ; xinputControllers := globalInputStatus["xinput"]
+        ; if (xinputControllers.Length > 0) {
+        ;     try DllFreeLib(xinputControllers[1]["initResults"]["dllLibPtr"])
+        ; }
     }
 
     static checkBlockingBatteryLevels() {

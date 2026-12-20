@@ -1786,6 +1786,18 @@ getNvidiaLoad() {
 	return 0
 }
 
+; resets all keys to clear any inputs that are being pressed down
+;
+; returns null
+resetAllPressedKeys() {
+    loop 0xFF {
+        vk := Format("vk{:02X}", A_Index)
+        if (GetKeyState(vk)) {
+            Send("{" . vk . " up}")
+        }
+    }
+}
+
 ; hides the windows taskbar
 ; 
 ; returns null
@@ -1821,7 +1833,7 @@ setCursorInvisible() {
 ;
 ; returns null
 setCursorVisible() {
-	DllCall("SystemParametersInfo", "uint", SPI_SETCURSORS := 0x57, "uint", 0, "ptr", 0, "uint", 0)
+	try DllCall("SystemParametersInfo", "uint", 0x57, "uint", 0, "ptr", 0, "uint", 0)
 	return
 }
 

@@ -48,6 +48,17 @@ class MameEmulator extends Emulator {
         stopSinden()
     }
 
+    _switchMonitor(newMonitor) {
+        global globalStatus
+
+        globalStatus["currProgram"]["monitor"] := newMonitor
+        setLoadScreen()
+
+        Sleep(250)
+        resetLoadScreen()
+        super._switchMonitor(newMonitor)
+    }
+
     ; custom function
     menu() {
         Sleep(50)

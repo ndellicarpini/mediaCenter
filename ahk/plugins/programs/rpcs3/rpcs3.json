@@ -4,6 +4,7 @@
     "className": "RPCS3Emulator",
 
     "exe": "rpcs3.exe",
+    "wndw": "FPS:",
     "dir": "C:\\Emulators\\RPCS3",
 
     "requireFullscreen": true,

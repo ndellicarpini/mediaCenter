@@ -1,9 +1,0 @@
-{
-    "extends": {
-        "id": "steamgame",
-        "args": "steam://rungameid/237110",
-        "matchType": "partial"
-    },
-
-    "requireFullscreen": false
-}

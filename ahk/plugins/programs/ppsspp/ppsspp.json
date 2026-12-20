@@ -29,10 +29,10 @@
         }
     },
 
-    "pauseHotkey": "0",
+    "pauseHotkey": "{Escape}",
     "saveStateHotkey": "{F1}",
     "loadStateHotkey": "{F3}",
-    "resetHotkey": "-",
-    "fastForwardHotkey": "=",
+    "resetHotkey": ["{Ctrl down}", "b", "{Ctrl up}"],
+    "fastForwardHotkey": "{Tab}",
     "fastForwardHold": true
 }

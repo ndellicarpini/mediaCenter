@@ -3,7 +3,7 @@
     "name": "Azahar",
     "className": "AzaharEmulator",
 
-    "enabled": false,
+    "enabled": true,
     "exe": "azahar.exe",
     "dir": "C:\\Emulators\\Azahar",
 
@@ -67,5 +67,10 @@
         "Swap Screens", 
         "Change Screen Layout", 
         "Reset Game"
-    ]
+    ],
+    
+    "pauseHotkey": "{F4}",
+    "saveStateHotkey": ["{Ctrl down}", "c", "{Ctrl up}"],
+    "loadStateHotkey": ["{Ctrl down}", "v", "{Ctrl up}"],
+    "resetHotkey": "{F6}"
 }

@@ -6,7 +6,7 @@
     "defaultArgs": "-silent",
 
     "background": true,
-    "backgroundLaunch": true,
+    "backgroundLaunch": false,
 
     "allowHungCheck": false
 }

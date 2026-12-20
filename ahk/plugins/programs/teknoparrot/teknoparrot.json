@@ -3,6 +3,7 @@
     "name": "TeknoParrot",
     "className": "TeknoParrotEmulator",
 
+    "enabled": false,
     "exe": "TeknoParrotUi.exe",
     "dir": "C:\\Emulators\\TeknoParrot",
     "ignoreShownEXEs": ["RSLauncher.exe"],

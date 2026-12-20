@@ -31,9 +31,9 @@
         }
     },
 
-    "pauseHotkey": "0",
+    "pauseHotkey": "{Space}",
     "saveStateHotkey": "{F1}",
     "loadStateHotkey": "{F3}",
-    "resetHotkey": "-",
-    "fastForwardHotkey": "="
+    "resetHotkey": "r",
+    "fastForwardHotkey": "{Tab}"
 }

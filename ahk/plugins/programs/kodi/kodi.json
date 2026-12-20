@@ -3,7 +3,7 @@
 	"name": "Kodi",
     "className": "KodiProgram",
 
-    "enabled": false,
+    "enabled": true,
     "dir": "C:\\Kodi",
     "exe": "kodi.exe",
     "defaultArgs": "-fs -p",

@@ -2001,18 +2001,18 @@ class Program {
                     }
                 }
             }
-            ; check all exes
-            if (this.exe != "") {
-                exe := checkRunningEXEs(this.exe, true, requireShown)
-                if (exe != "") {
-                    return exe
-                }
-            }
             ; check all wndws
             if (this.wndw != "") {
                 wndw := checkRunningWNDWs(this.wndw, true, requireShown)
                 if (wndw != "") {
                     return WinGetProcessName(wndw)
+                }
+            }
+            ; check all exes
+            if (this.exe != "") {
+                exe := checkRunningEXEs(this.exe, true, requireShown)
+                if (exe != "") {
+                    return exe
                 }
             }
             ; check all exes in dir

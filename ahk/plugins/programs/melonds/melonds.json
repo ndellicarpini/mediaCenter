@@ -3,7 +3,7 @@
     "name": "MelonDS",
     "className": "MelonDSEmulator",
 
-    "enabled": false,
+    "enabled": true,
     "exe": "melonDS.exe",
     "dir": "C:\\Emulators\\MelonDS",
 
@@ -57,5 +57,11 @@
         "Swap Screen Position", 
         "Swap Screen Size", 
         "Reset Game"
-    ]
+    ],
+
+    "pauseHotkey": "p",
+    "saveStateHotkey": ["{Shift down}", "{F1}", "{Shift up}"],
+    "loadStateHotkey": "{F1}",
+    "resetHotkey": "r",
+    "fastForwardHotkey": "{Space}"
 }

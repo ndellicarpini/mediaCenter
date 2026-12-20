@@ -839,6 +839,7 @@ HandleShellMessage(wParam, lParam, *) {
 
 ; force restore hidden elements on exit
 HandleExit(*) {
+    resetAllPressedKeys()
     showTaskbar()
     setCursorVisible()
 }
@@ -856,12 +857,14 @@ ShutdownScript(restoreTaskbar := true) {
     OnMessage(SHELL_MESSAGE_VAL, HandleShellMessage, 0)
 
     ; reset some settings to default values for loadscreen
+    globalStatus["input"]["buffer"] := []
     globalStatus["suspendScript"] := false
     globalStatus["desktopmode"] := false
     globalStatus["currProgram"]["monitor"] := DEFAULT_MONITOR
 
     setLoadScreen("Please Wait...")
     activateLoadScreen()
+    Sleep(250)
 
     writeLog("Exiting...", "MAIN")
 
@@ -886,7 +889,7 @@ ShutdownScript(restoreTaskbar := true) {
     writeLog("Exiting Threads...", "MAIN")
 
     globalStatus["exitThreads"] := true
-    Sleep(100)
+    Sleep(250)
 
     ; tell the threads to close
     for key, value in globalThreads {

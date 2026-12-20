@@ -3,7 +3,7 @@
     "name": "DeSmuME",
     "className": "DeSmuMEEmulator",
 
-    "enabled": false,
+    "enabled": true,
     "exe": "DeSmuME-VS2019-x64-Release.exe",
     "dir": "C:\\Emulators\\DeSmuME",
 
@@ -103,5 +103,12 @@
         "Swap Screens", 
         "Change Screen Layout", 
         "Reset Game"
-    ]
+    ],
+
+    "pauseHotkey": "{Pause}",
+    "saveStateHotkey": ["{Shift down}", "{F1}", "{Shift up}"],
+    "loadStateHotkey": "{F1}",
+    "resetHotkey": ["{Ctrl down}", "r", "{Ctrl up}"],
+    "fastForwardHotkey": "{Tab}",
+    "fastForwardHold": true
 }

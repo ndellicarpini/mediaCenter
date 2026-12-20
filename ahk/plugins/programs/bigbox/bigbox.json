@@ -4,7 +4,7 @@
     "className": "BigBoxProgram",
 
     "allowQuickAccess": true,
-    "allowExit": false,
+    "allowExit": true,
 
     "dir": "C:\\LaunchBox\\",   
     "exe": "BigBox.exe",

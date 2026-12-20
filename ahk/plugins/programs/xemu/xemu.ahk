@@ -6,23 +6,11 @@ class XemuEmulator extends Emulator {
         this.send("{Alt up}")
         this.send("{Ctrl up}")
     }
-
-    ; _pause() {
-    ;     this.send("{Ctrl down}")
-    ;     this.send("p", 150)
-    ;     this.send("{Ctrl up}")
-    ; }
-
+    
     _resume() {
         this._pause()
 
         Sleep(100)
         this.send("{Escape}")
     }
-
-    ; _reset() {
-    ;     this.send("{Ctrl down}")
-    ;     this.send("r")
-    ;     this.send("{Ctrl up}")
-    ; }
 }

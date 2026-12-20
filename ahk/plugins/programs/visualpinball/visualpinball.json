@@ -3,6 +3,7 @@
     "name": "Visual Pinball",
     "className": "VisualPinballEmulator",
 
+    "enabled": false,
     "exe": "VPinballX.exe",
     "dir": "E:\\vPinball\\VisualPinball",
 

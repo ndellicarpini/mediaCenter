@@ -41,9 +41,9 @@
         "Toggle Menu"
     ],
 
-    "pauseHotkey": "0",
+    "pauseHotkey": "p",
     "saveStateHotkey": "{F2}",
     "loadStateHotkey": "{F4}",
-    "resetHotkey": "-",
-    "fastForwardHotkey": "="
+    "resetHotkey": "h",
+    "fastForwardHotkey": "{Space}"
 }
