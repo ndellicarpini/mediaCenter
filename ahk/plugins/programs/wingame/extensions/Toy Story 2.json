@@ -1,0 +1,11 @@
+{
+    "extends": {
+        "id": "wingame",
+        "args": "toy2.exe",
+        "matchType": "partial"
+    },
+
+    "allowPause": false,
+    "postLaunchDelay": 500,
+    "postLaunchSend": ["{Space}", "{Space}", "{Space}", "{Space}", "{Space}", "{Space}", "{Space}", "{Space}", "{Space}"]
+}

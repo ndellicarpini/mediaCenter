@@ -1,0 +1,10 @@
+{
+    "extends": {
+        "id": "steamgame",
+        "args": "steam://rungameid/1895880",
+        "matchType": "partial"
+    },
+
+    "postLaunchSend": "{Enter}",
+    "postLaunchDelay": 1000
+}

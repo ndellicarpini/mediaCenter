@@ -8,7 +8,7 @@ class SteamUbisoftProgram extends SteamGameProgram {
         restoreTMM := A_TitleMatchMode
         SetTitleMatchMode(2)
         
-        globalStatus["loadscreen"]["overrideWNDW"] := "ahk_exe upc.exe"
+        ; globalStatus["loadscreen"]["overrideWNDW"] := "ahk_exe upc.exe"
         restoreAllowExit := this.allowExit
         this.allowExit := true
 

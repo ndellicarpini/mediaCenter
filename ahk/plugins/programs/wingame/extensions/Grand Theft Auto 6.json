@@ -1,0 +1,12 @@
+{
+    "extends": {
+        "id": "wingame",
+        "args": "vodka-launcher.exe",
+        "matchType": "partial"
+    },
+
+    "launcher": {
+        "exe": "vodka-launcher.exe",
+        "mouseClick": [0.92, 0.95]
+    }
+}
