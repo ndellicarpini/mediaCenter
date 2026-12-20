@@ -16,12 +16,4 @@ class RyujinxEmulator extends Emulator {
         this.send("{Enter}")
         this.send("{Alt up}")
     }
-
-    _pause() {
-        this.send("{F5}", 150)
-    }
-
-    _resume() {
-        this._pause()
-    }
 }

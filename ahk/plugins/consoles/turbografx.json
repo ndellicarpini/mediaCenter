@@ -1,0 +1,14 @@
+{
+    "id": "turbografx",
+    "romDir": "D:\\Roms\\TurboGrafx",
+    "romNameIndex": 0,
+
+    "emulators": ["retroarch"],
+    "extensions": [".pce"],
+
+    "core": "mednafen_pce",
+
+    "romVersions": [
+        
+    ]
+}

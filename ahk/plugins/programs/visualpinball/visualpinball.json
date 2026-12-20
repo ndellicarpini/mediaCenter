@@ -1,0 +1,33 @@
+{
+    "id": "visualpinball",
+    "name": "Visual Pinball",
+    "className": "VisualPinballEmulator",
+
+    "enabled": false,
+    "exe": "VPinballX.exe",
+    "dir": "E:\\vPinball\\VisualPinball",
+
+    "defaultArgs": ["-Play"],
+    "requireFullscreen": false,
+    "missingWindowDelay": 120000,
+    "priority": "H",
+
+    "controls": ["Xbox Controller"],
+
+    "hotkeys": {
+        "keyboard": {
+            "blockKeyboard": false,
+            "blockMouse": false
+        }
+    },
+
+    "pauseOptions": {
+        "Toggle Menu": "program.menu"
+    },
+
+    "pauseOrder": [
+        "Toggle Menu"
+    ],
+    
+    "pauseHotkey": "\\"
+}

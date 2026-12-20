@@ -9,5 +9,8 @@ class XeniaEmulator extends Emulator {
 
     _resume() {
         ProcessResume(this.getPID())
+    
+        Sleep(100)
+        this.send("{Escape}")
     }
 }

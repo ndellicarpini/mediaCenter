@@ -10,5 +10,17 @@
 
     "romVersions": [
         
+    ],
+
+    "romOverrides": [
+        {
+            "romMatch": {
+                "args": ["yoshi's safari"],
+                "matchType": "partial",
+                "multiType": "or"
+            },
+
+            "enableSinden": true
+        }
     ]
 }

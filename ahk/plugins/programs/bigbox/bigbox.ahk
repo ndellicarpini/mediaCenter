@@ -5,39 +5,27 @@ class BigBoxProgram extends Program {
     _lastCheckedVolumeTime := 0
     _lastDetectedLaunchTime := 0
 
-    ; _launch(args*) {
-    ;     global globalStatus
-
-    ;     if (globalStatus["currProgram"]["id"] = this.id && !globalStatus["suspendScript"] && !globalStatus["desktopmode"]) {
-    ;         count := 0
-    ;         maxCount := 100
-    ;         ; make sure LaunchBox is not open while launching bigbox
-    ;         while (ProcessExist("LaunchBox.exe") && count < maxCount) {
-    ;             count += 1
-    ;             Sleep(200)
-    ;         }
-
-    ;         if (ProcessExist("LaunchBox.exe")) {
-    ;             ProcessClose("LaunchBox.exe")
-    ;             Sleep(500)
-    ;         }
-    ;     }
-
-    ;     ; for some reason BigBox freaks out when using RunAsUser (ShellExecute) 
-    ;     Run(this.dir . this.exe . A_Space . joinArray(args), this.dir)
-    ; }
-
     _exists(args*) {
+        global globalConfig
         global globalRunning
         global globalStatus
         global globalGuis
+
+        forceActivate := globalConfig["General"].Has("ForceActivateWindow") && globalConfig["General"]["ForceActivateWindow"]
 
         retVal := super._exists(args*)
         hwnd := this._currHWND
 
         ; check and disable bigbox audio if bigbox in background
-        if (retVal && hwnd && globalRunning.Has(this.id) && !globalStatus["suspendScript"] && !globalStatus["desktopmode"] && WinShown(hwnd)) {
+        if (retVal && hwnd && globalRunning.Has(this.id) && !globalStatus["suspendScript"] && !globalStatus["desktopmode"] && WinShown(hwnd)) {            
             currActive := WinActive(hwnd)
+            if (forceActivate && currActive && globalStatus["currProgram"]["id"] != this.id) {
+                startLoop := A_TickCount
+                while ((A_TickCount - startLoop) < 100) {
+                    activateLoadScreen()
+                }
+            }
+
             if (currActive || (globalStatus["currProgram"]["id"] = this.id && globalGuis.Has("pause"))) {
                 this._unfocusTime := 0
                 if (this._storedVolume && currActive) {

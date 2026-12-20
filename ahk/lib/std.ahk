@@ -509,18 +509,19 @@ WindowSend(key, window, time := -1, async := false) {
 		return
 	}
 
-	; if there's a space, just control send
-	if (InStr(key, A_Space)) {
-		if (time = -1) {
-			ControlSend(key,, window)
+	; if its a hold key, just control send & wait the appropriate time
+	if (StrLower(SubStr(key, -4)) = " up}" || StrLower(SubStr(key, -6)) = " down}") {
+		ControlSend(key,, window)
+		if (time > 0) {
+			Sleep(time)
 		}
-
+		
 		return
 	}
 
-	; if its a hold key, just control send 
-	if (StrLower(SubStr(key, -4)) = " up}" || StrLower(SubStr(key, -6)) = " down}") {
-		ControlSend(key,, window)
+	; if there's a space, just control send
+	if (InStr(key, A_Space)) {
+		ControlSend(key,, window)	
 		return
 	}
 
@@ -586,17 +587,14 @@ WindowSend(key, window, time := -1, async := false) {
 ;
 ; returns null
 SendSafe(key, time := -1, async := false) {
-	; if there's a space, just send
-	if (InStr(key, A_Space)) {
-		if (time = -1) {
-			Send(key)
-		}
-
+	; if its a hold key, just send 
+	if (StrLower(SubStr(key, -4)) = " up}" || StrLower(SubStr(key, -6)) = " down}") {
+		Send(key)
 		return
 	}
 
-	; if its a hold key, just send 
-	if (StrLower(SubStr(key, -4)) = " up}" || StrLower(SubStr(key, -6)) = " down}") {
+	; if there's a space, just send
+	if (InStr(key, A_Space)) {
 		Send(key)
 		return
 	}
@@ -648,6 +646,22 @@ SendSafe(key, time := -1, async := false) {
 		Send(releaseKey)
 		return
 	}
+}
+
+; sends a mousedown command
+;  button - left / right / middle
+;
+; returns null
+MouseDown(button) {
+	MouseClick(button,,,,, "D")
+}
+
+; sends a mouseup command
+;  button - left / right / middle
+;
+; returns null
+MouseUp(button) {
+	MouseClick(button,,,,, "U")
 }
 
 ; moves the mouse to the position x & y percent across the current monitor
@@ -1772,6 +1786,18 @@ getNvidiaLoad() {
 	return 0
 }
 
+; resets all keys to clear any inputs that are being pressed down
+;
+; returns null
+resetAllPressedKeys() {
+    loop 0xFF {
+        vk := Format("vk{:02X}", A_Index)
+        if (GetKeyState(vk)) {
+            Send("{" . vk . " up}")
+        }
+    }
+}
+
 ; hides the windows taskbar
 ; 
 ; returns null
@@ -1786,6 +1812,29 @@ hideTaskbar() {
 showTaskbar() {
     try WinShow("ahk_class Shell_TrayWnd")
     try WinShow("ahk_class Shell_SecondaryTrayWnd")
+}
+
+; hides the mouse cursor pointer
+; https://www.autohotkey.com/docs/v2/lib/DllCall.htm#HideCursor
+;
+; returns null
+setCursorInvisible() {
+    cursorIDs := [32512, 32513, 32514, 32515, 32516, 32642, 32643, 32644, 32645, 32646, 32648, 32649, 32650]
+	for id in cursorIDs {
+		cursorImage := DllCall("CreateCursor", "Ptr", 0, "Int", 0, "Int", 0
+			, "Int", 32, "Int", 32
+			, "Ptr", Buffer(32*4, 0xFF)
+			, "Ptr", Buffer(32*4, 0))
+        DllCall("SetSystemCursor", "Ptr", cursorImage, "UInt", id)
+	}
+}
+
+; restores the mouse cursor pointer
+;
+; returns null
+setCursorVisible() {
+	try DllCall("SystemParametersInfo", "uint", 0x57, "uint", 0, "ptr", 0, "uint", 0)
+	return
 }
 
 ; returns whether the windows taskbar exists

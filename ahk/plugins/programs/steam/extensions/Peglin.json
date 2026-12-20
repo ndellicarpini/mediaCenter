@@ -1,0 +1,30 @@
+{
+    "extends": {
+        "id": "steamgame",
+        "args": "steam://rungameid/1296610",
+        "matchType": "partial"
+    },
+
+    "mouse": {
+        "initialPos": [0.5, 0.5]
+    },
+
+    "hotkeys": {
+        "keyboard": {
+            "blockKeyboard": true,
+            "blockMouse": false,
+            "C": "MouseClick Left",
+            "J": "MouseClick Left",
+            "V": "MouseClick Right",
+            "L": "MouseClick Right",
+            "LControl": "Send {Enter}",
+            "LAlt": "Send {Shift}",
+            "Space": "Send {Tab}",
+            "LShift": "Send {Backspace}",
+            "Z": "Send I",
+            "X": "Send M",
+            "1": "Send {Escape}",
+            "5": "Send F"
+        }
+    }
+}

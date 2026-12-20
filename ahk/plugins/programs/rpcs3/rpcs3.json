@@ -4,6 +4,7 @@
     "className": "RPCS3Emulator",
 
     "exe": "rpcs3.exe",
+    "wndw": "FPS:",
     "dir": "C:\\Emulators\\RPCS3",
 
     "requireFullscreen": true,
@@ -18,5 +19,14 @@
 
     "pauseOrder": [
         "Show Menu"
-    ]
+    ],
+
+    "hotkeys": {
+        "keyboard": {
+            "blockKeyboard": false,
+            "blockMouse": true
+        }
+    },
+    
+    "pauseHotkey": ["{Ctrl down}", "p", "{Ctrl up}"]
 }

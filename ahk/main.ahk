@@ -5,6 +5,10 @@
 #Include plugins\ahk\delfinovin.ahk
 #Include plugins\ahk\expressvpn.ahk
 #Include plugins\ahk\loadscreen.ahk
+#Include plugins\ahk\sinden.ahk
+#Include plugins\inputs\keyboard\keyboard.ahk
+#Include plugins\inputs\keyboard\lib\AutoHotInterception\Lib\AutoHotInterception.ahk
+#Include plugins\inputs\keyboard\lib\AutoHotInterception\Lib\CLR.ahk
 #Include plugins\inputs\xinput\xinput.ahk
 #Include plugins\programs\azahar\azahar.ahk
 #Include plugins\programs\bigbox\bigbox.ahk
@@ -15,6 +19,7 @@
 #Include plugins\programs\eagame\eagame.ahk
 #Include plugins\programs\eden\eden.ahk
 #Include plugins\programs\kodi\kodi.ahk
+#Include plugins\programs\mame\mame.ahk
 #Include plugins\programs\melonds\melonds.ahk
 #Include plugins\programs\pcsx2\pcsx2.ahk
 #Include plugins\programs\ppsspp\ppsspp.ahk
@@ -27,6 +32,8 @@
 #Include plugins\programs\steam\extensions\Shenmue\shenmue.ahk
 #Include plugins\programs\steam\extensions\Ubisoft Launcher\ubisoft.ahk
 #Include plugins\programs\steam\extensions\XCOM 2\xcom 2.ahk
+#Include plugins\programs\teknoparrot\teknoparrot.ahk
+#Include plugins\programs\visualpinball\visualpinball.ahk
 #Include plugins\programs\wingame\wingame.ahk
 #Include plugins\programs\wingame\extensions\Daytona USA 2\daytona.ahk
 #Include plugins\programs\wingame\extensions\Harbor Masters\harbormaster.ahk
@@ -66,6 +73,8 @@
 
 ; error handler
 OnError(writeErrorLog)
+; edit handler
+OnExit(HandleExit)
 
 ; SetKeyDelay 50, 100
 CoordMode "Mouse", "Screen"
@@ -195,6 +204,8 @@ if (globalConfig["GUI"].Has("EnablePauseGPUMonitor") && globalConfig["GUI"]["Ena
 ; ----- INITIALIZE GLOBALSTATUS -----
 ; whether or not script is suspended (no actions running, changable in pause menu)
 globalStatus["suspendScript"] := false
+; whether or not script is exiting
+globalStatus["exitThreads"] := false
 ; whether or not script is in keyboard & mouse mode
 globalStatus["kbmmode"] := false
 ; whether or not script is in desktop mode
@@ -210,6 +221,8 @@ globalStatus["currProgram"]["id"] := ""
 globalStatus["currProgram"]["exe"] := ""
 globalStatus["currProgram"]["hwnd"] := 0
 globalStatus["currProgram"]["monitor"] := -1
+globalStatus["currProgram"]["launching"] := false
+globalStatus["currProgram"]["exiting"] := false
 
 ; load screen info
 globalStatus["loadscreen"] := Map()
@@ -251,7 +264,9 @@ if (globalConfig["Plugins"].Has("ProgramPluginDir") && globalConfig["Plugins"]["
     loop files validateDir(globalConfig["Plugins"]["ProgramPluginDir"]) . "*.json", "FR" {
         tempConfig := Config(A_LoopFileFullPath, "json")
 
-        if (tempConfig.data.Has("id") && tempConfig.data["id"] != "") { 
+        if (tempConfig.data.Has("id") && tempConfig.data["id"] != "" 
+            && (!tempConfig.data.Has("enabled") || tempConfig.data["enabled"])) {
+
             ; convert array of exe to map for efficient lookup
             if (tempConfig.data.Has("exe") && Type(tempConfig.data["exe"]) = "Array") {
                 tempMap := Map()
@@ -315,7 +330,9 @@ if (globalConfig["Plugins"].Has("InputPluginDir") && globalConfig["Plugins"]["In
                 globalInputStatus[controlID].Push(Map())
             }
 
-            inputThreadsToStart.Push(controlID)
+            if (!tempConfig.data.Has("enabled") || tempConfig.data["enabled"]) {
+                inputThreadsToStart.Push(controlID)
+            }
         }
         else {
             ErrorMsg(A_LoopFileFullPath . " does not have required 'id' parameter")
@@ -820,6 +837,13 @@ HandleShellMessage(wParam, lParam, *) {
     return
 }
 
+; force restore hidden elements on exit
+HandleExit(*) {
+    resetAllPressedKeys()
+    showTaskbar()
+    setCursorVisible()
+}
+
 ; clean shutdown of script
 ; this function should NOT be called before a statusBackup
 ShutdownScript(restoreTaskbar := true) {
@@ -833,12 +857,14 @@ ShutdownScript(restoreTaskbar := true) {
     OnMessage(SHELL_MESSAGE_VAL, HandleShellMessage, 0)
 
     ; reset some settings to default values for loadscreen
+    globalStatus["input"]["buffer"] := []
     globalStatus["suspendScript"] := false
     globalStatus["desktopmode"] := false
     globalStatus["currProgram"]["monitor"] := DEFAULT_MONITOR
 
     setLoadScreen("Please Wait...")
     activateLoadScreen()
+    Sleep(250)
 
     writeLog("Exiting...", "MAIN")
 
@@ -862,9 +888,11 @@ ShutdownScript(restoreTaskbar := true) {
 
     writeLog("Exiting Threads...", "MAIN")
 
+    globalStatus["exitThreads"] := true
+    Sleep(250)
+
     ; tell the threads to close
     for key, value in globalThreads {
-        value.ExitApp()
         value.Wait()
     }
 

@@ -1,0 +1,27 @@
+{
+    "id": "teknoparrot",
+    "name": "TeknoParrot",
+    "className": "TeknoParrotEmulator",
+
+    "enabled": false,
+    "exe": "TeknoParrotUi.exe",
+    "dir": "C:\\Emulators\\TeknoParrot",
+    "ignoreShownEXEs": ["RSLauncher.exe"],
+
+    "allowHungCheck": false,
+    "aspectRatio": "screen",
+
+    "postLaunchDelay": 1000,
+    "missingWindowDelay": 120000,
+    "requireFullscreen": true,
+    "priority": "H",
+
+    "controls": ["Xbox Controller"],
+
+    "hotkeys": {
+        "keyboard": {
+            "blockKeyboard": false,
+            "blockMouse": false
+        }
+    }
+}

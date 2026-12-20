@@ -8,9 +8,11 @@
     "defaultArgs": "-launch",
     "hotkeys": {
         "buttonTime": 0,
-        "8": {
-            "up": "Send '{Escape up}'", 
-            "down": "Send '{Escape down}'"
+        "xinput": {
+            "START": {
+                "up": "Send '{Escape up}'", 
+                "down": "Send '{Escape down}'"
+            }
         }
     }
 }

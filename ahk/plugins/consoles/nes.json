@@ -10,5 +10,18 @@
 
     "romVersions": [
         
+    ],
+
+    "romOverrides": [
+        {
+            "romMatch": {
+                "args": ["duck hunt", "hogan's alley", "wild gunman"],
+                "matchType": "partial",
+                "multiType": "or"
+            },
+
+            "core": "fceumm",
+            "enableSinden": true
+        }
     ]
 }
