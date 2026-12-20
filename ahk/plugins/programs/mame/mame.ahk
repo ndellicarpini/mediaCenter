@@ -1,5 +1,11 @@
 class MameEmulator extends Emulator {
+    enableSinden := false
+
     _launch(args*) {
+        if (this.enableSinden) {
+            try startSinden()
+        }
+
         if (super._launch(args*) = false) {
             return false
         }
@@ -18,20 +24,28 @@ class MameEmulator extends Emulator {
                 Sleep(200)
             }
 
-            count := 0
-            while (count < maxCount && WinGetMinMax(cmdWndw) != -1) {
+            if (count < maxCount) {
                 cmdWndw := WinShown(this.dir . this.exe)
-                if (cmdWndw) {
-                    WinMinimize(cmdWndw)
-                }
+                
+                count := 0
+                while (count < maxCount && WinGetMinMax(cmdWndw) != -1) {
+                    cmdWndw := WinShown(this.dir . this.exe)
+                    if (cmdWndw) {
+                        WinMinimize(cmdWndw)
+                    }
 
-                count += 1
-                Sleep(200)
+                    count += 1
+                    Sleep(200)
+                }
             }
         }
 
         SetTitleMatchMode(restoreTMM)
         activateLoadScreen()
+    }
+
+    _postExit() {
+        stopSinden()
     }
 
     ; custom function

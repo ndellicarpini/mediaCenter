@@ -210,7 +210,24 @@ inputThread(inputID, globalConfigPtr, globalStatusPtr, globalInputStatusPtr, glo
 
             loop maxConnected {
                 currIndex := A_Index
-                status := thisInput[currIndex].getStatus()     
+                status := thisInput[currIndex].getStatus()
+
+                ; close if main is no running
+                if (globalStatus["exitThreads"] || !ProcessExist(mainPID)) {
+                    if (!globalInputConfigs.Has(inputID)) {
+                        ExitApp()
+                    }
+
+                    ; destroy all input devices
+                    loop maxConnected {
+                        thisInput[A_Index].destroyDevice()
+                    }
+
+                    ; destroy input driver
+                    %globalInputConfigs[inputID]["className"]%.destroy()
+                    ExitApp()
+                }
+
                 updateGlobalStatus(currIndex)
 
                 ; check if the device is connected
@@ -622,7 +639,7 @@ inputThread(inputID, globalConfigPtr, globalStatusPtr, globalInputStatusPtr, glo
             Sleep(inputInterval)
             
             ; close if main is no running
-            if ((globalStatus.Has("exitThreads") && globalStatus["exitThreads"]) || !ProcessExist(mainPID)) {
+            if (globalStatus["exitThreads"] || !ProcessExist(mainPID)) {
                 if (!globalInputConfigs.Has(inputID)) {
                     ExitApp()
                 }
@@ -801,6 +818,23 @@ hotkeyThread(globalConfigPtr, globalStatusPtr, globalInputConfigsPtr, globalRunn
 
                     globalStatus["input"]["buttonTime"] := 0
                 }
+
+                ; add any hotkeys that are enabled during loading
+                if (currProgram != "" && globalRunning.Has(currProgram) && globalStatus["currProgram"]["launching"]) {
+                    checkHotkeys := globalRunning[currProgram].hotkeys.Count > 0
+                    for key, value in globalInputConfigs {
+                        if (checkHotkeys) {
+                            if (globalRunning[currProgram].hotkeys.Has(key)) {
+                                currHotkeys[key] := addHotkeys(currHotkeys[key], globalRunning[currProgram].hotkeys[key])
+                            }
+                            if (value.Has("defaultHotkeys") && value["defaultHotkeys"].Has(currProgram)) {
+                                currHotkeys[key] := addHotkeys(currHotkeys[key], value["defaultHotkeys"][currProgram])
+                            }
+
+                            globalStatus["input"]["buttonTime"] := Min(globalStatus["input"]["buttonTime"], globalRunning[currProgram].hotkeyButtonTime)
+                        }
+                    }
+                }
             }
 
             else if (currProgram != "" && globalRunning.Has(currProgram) && !currSuspended) {
@@ -846,7 +880,7 @@ hotkeyThread(globalConfigPtr, globalStatusPtr, globalInputConfigsPtr, globalRunn
             Sleep(loopSleep)
 
             ; close if main is no running
-            if ((globalStatus.Has("exitThreads") && globalStatus["exitThreads"]) || !ProcessExist(mainPID)) {
+            if (globalStatus["exitThreads"] || !ProcessExist(mainPID)) {
                 ExitApp()
             }
         }
@@ -1057,7 +1091,7 @@ miscThread(globalConfigPtr, globalStatusPtr) {
             Sleep(loopSleep)
 
             ; close if main is no running
-            if ((globalStatus.Has("exitThreads") && globalStatus["exitThreads"]) || !ProcessExist(mainPID)) {
+            if (globalStatus["exitThreads"] || !ProcessExist(mainPID)) {
                 ExitApp()
             }
         }

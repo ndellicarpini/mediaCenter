@@ -10,5 +10,16 @@
 
     "romVersions": [
         
+    ],
+
+    "romOverrides": [
+        {
+            "romMatch": {
+                "args": ["astal"],
+                "matchType": "partial",
+                "multiType": "or"
+            },
+            "core": "mednafen_saturn"
+        }
     ]
 }

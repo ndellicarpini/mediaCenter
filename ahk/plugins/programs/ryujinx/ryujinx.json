@@ -10,11 +10,43 @@
     "priority": "H",
 
     "controls": ["Xbox Controller"],
-
     "hotkeys": {
         "keyboard": {
-            "blockKeyboard": false,
-            "blockMouse": true
+            "vinput": [
+                {
+                    "Up": "LSU",
+                    "Down": "LSD",
+                    "Left": "LSL",
+                    "Right": "LSR",
+                    "C": "A",
+                    "J": "A",
+                    "LControl": "A",
+                    "V": "B",
+                    "L": "B",
+                    "LAlt": "B",
+                    "LShift": "X",
+                    "Z": "Y",
+                    "Space": "LB",
+                    "X": "RB",
+                    "1": "START",
+                    "NumpadEnter": "START",
+                    "5": "SELECT"
+                },
+                {
+                    "R": "LSU",
+                    "F": "LSD",
+                    "D": "LSL",
+                    "G": "LSR",
+                    "A": "A",
+                    "S": "B",
+                    "W": "X",
+                    "I": "Y",
+                    "Q": "LB",
+                    "K": "RB",
+                    "2": "START",
+                    "6": "SELECT"
+                }
+            ]
         }
     },
 

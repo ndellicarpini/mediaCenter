@@ -140,6 +140,7 @@ class Emulator extends Program {
 
     launch(args*) {
         ; rom is always the first arg
+        ; TODO - find arg based on file extension
         this.rom := args[1]
 
         ; TODO - fill in defaults based on rom

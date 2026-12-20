@@ -5,6 +5,7 @@
 #Include plugins\ahk\delfinovin.ahk
 #Include plugins\ahk\expressvpn.ahk
 #Include plugins\ahk\loadscreen.ahk
+#Include plugins\ahk\sinden.ahk
 #Include plugins\inputs\keyboard\keyboard.ahk
 #Include plugins\inputs\keyboard\lib\AutoHotInterception\Lib\AutoHotInterception.ahk
 #Include plugins\inputs\keyboard\lib\AutoHotInterception\Lib\CLR.ahk
@@ -31,6 +32,8 @@
 #Include plugins\programs\steam\extensions\Shenmue\shenmue.ahk
 #Include plugins\programs\steam\extensions\Ubisoft Launcher\ubisoft.ahk
 #Include plugins\programs\steam\extensions\XCOM 2\xcom 2.ahk
+#Include plugins\programs\teknoparrot\teknoparrot.ahk
+#Include plugins\programs\visualpinball\visualpinball.ahk
 #Include plugins\programs\wingame\wingame.ahk
 #Include plugins\programs\wingame\extensions\Daytona USA 2\daytona.ahk
 #Include plugins\programs\wingame\extensions\Harbor Masters\harbormaster.ahk
@@ -70,6 +73,8 @@
 
 ; error handler
 OnError(writeErrorLog)
+; edit handler
+OnExit(HandleExit)
 
 ; SetKeyDelay 50, 100
 CoordMode "Mouse", "Screen"
@@ -199,6 +204,8 @@ if (globalConfig["GUI"].Has("EnablePauseGPUMonitor") && globalConfig["GUI"]["Ena
 ; ----- INITIALIZE GLOBALSTATUS -----
 ; whether or not script is suspended (no actions running, changable in pause menu)
 globalStatus["suspendScript"] := false
+; whether or not script is exiting
+globalStatus["exitThreads"] := false
 ; whether or not script is in keyboard & mouse mode
 globalStatus["kbmmode"] := false
 ; whether or not script is in desktop mode
@@ -830,6 +837,12 @@ HandleShellMessage(wParam, lParam, *) {
     return
 }
 
+; force restore hidden elements on exit
+HandleExit(*) {
+    showTaskbar()
+    setCursorVisible()
+}
+
 ; clean shutdown of script
 ; this function should NOT be called before a statusBackup
 ShutdownScript(restoreTaskbar := true) {
@@ -873,6 +886,7 @@ ShutdownScript(restoreTaskbar := true) {
     writeLog("Exiting Threads...", "MAIN")
 
     globalStatus["exitThreads"] := true
+    Sleep(100)
 
     ; tell the threads to close
     for key, value in globalThreads {

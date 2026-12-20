@@ -1,0 +1,43 @@
+{
+    "extends": {
+        "id": "steamgame",
+        "args": "steam://rungameid/251470",
+        "matchType": "partial"
+    },
+
+    "hotkeys": {
+        "keyboard": {
+            "vinput": [
+                {
+                    "Up": "DU",
+                    "Down": "DD",
+                    "Left": "DL",
+                    "Right": "DR",
+                    "LControl": "X",
+                    "LAlt": "RT",
+                    "LShift": "A",
+                    "Z": "B",
+                    "Space": "Y",
+                    "X": "LT",
+                    "1": "START",
+                    "NumpadEnter": "START",
+                    "5": "SELECT"
+                },
+                {
+                    "R": "DU",
+                    "F": "DD",
+                    "D": "DL",
+                    "G": "DR",
+                    "A": "X",
+                    "S": "RT",
+                    "W": "A",
+                    "I": "B",
+                    "Q": "Y",
+                    "K": "LT",
+                    "2": "START",
+                    "6": "SELECT"
+                }
+            ]
+        }
+    }
+}

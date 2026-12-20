@@ -12,7 +12,7 @@
     "hotkeys": {
         "buttonTime": 0,
         "keyboard": {
-            "C|J|LControl|A|1|2|Enter": {
+            "C|J|LControl|A|1|2": {
                 "down": "Send '{Enter down}'",
                 "up": "Send '{Enter up}'"
             },
@@ -28,7 +28,7 @@
                 "down": "Send '{T down}'",
                 "up": "Send '{T up}'"
             },
-            "5|6": {
+            "5|6|NumpadEnter": {
                 "down": "Send '{S down}'",
                 "up": "Send '{S up}'"
             },

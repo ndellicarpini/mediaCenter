@@ -8,5 +8,49 @@
 
     "romVersions": [
         
+    ],
+
+    "romOverrides": [
+        {
+            "romMatch": {
+                "args": "alien hominid hd",
+                "matchType": "partial"
+            },
+            "hotkeys": {
+                "keyboard": {
+                    "vinput": [
+                        {
+                            "Up": "DU",
+                            "Down": "DD",
+                            "Left": "DL",
+                            "Right": "DR",
+                            "LControl": "X",
+                            "LAlt": "B",
+                            "LShift": "A",
+                            "Z": "Y",
+                            "Space": "LT",
+                            "X": "RT",
+                            "1": "START",
+                            "NumpadEnter": "START",
+                            "5": "SELECT"
+                        },
+                        {
+                            "R": "DU",
+                            "F": "DD",
+                            "D": "DL",
+                            "G": "DR",
+                            "A": "X",
+                            "S": "B",
+                            "W": "A",
+                            "I": "Y",
+                            "Q": "LT",
+                            "K": "RT",
+                            "2": "START",
+                            "6": "SELECT"
+                        }
+                    ]
+                }
+            }
+        }
     ]
 }

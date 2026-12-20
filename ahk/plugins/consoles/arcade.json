@@ -3,24 +3,25 @@
     "romDir": "D:\\Roms\\Arcade",
     "romNameIndex": 0,
 
-    "emulators": ["retroarch"],
+    "emulators": ["mame", "retroarch"],
     "extensions": [".zip"],
 
-    "core": "mame",
+    "emulatorOverride": {
+        "retroarch": {
+            "core": "mame",
+            "pauseOptions": {
+                "Toggle MAME Menu": "program.mameMenu",
+                "Toggle Menu": "program.menu"
+            },
 
-    "consoleOverride": {
-        "pauseOptions": {
-            "Toggle MAME Menu": "program.mameMenu",
-            "Toggle Menu": "program.menu"
-        },
-
-        "pauseOrder": [
-            "Save State", 
-            "Load State", 
-            "Reset Game",
-            "Toggle Menu", 
-            "Toggle MAME Menu"
-        ]
+            "pauseOrder": [
+                "Save State", 
+                "Load State", 
+                "Reset Game",
+                "Toggle Menu", 
+                "Toggle MAME Menu"
+            ]
+        }
     },
 
     "romVersions": [
@@ -33,6 +34,7 @@
                 "args": "neo turf masters",
                 "matchType": "partial"
             },
+            "emulatorIndex": 2,
             "core": "neocd",
 
             "pauseOptions": {
@@ -45,6 +47,15 @@
                 "Reset Game",
                 "Toggle Menu"
             ]
+        },
+        {
+            "romMatch": {
+                "args": ["lethalen", "le2", "ptblank"],
+                "matchType": "partial",
+                "multiType": "or"
+            },
+
+            "enableSinden": true
         }
     ]
 }

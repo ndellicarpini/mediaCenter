@@ -15,25 +15,6 @@
         "keyboard": {
             "vinput": [
                 {
-                    "Up": "DU",
-                    "Down": "DD",
-                    "Left": "DL",
-                    "Right": "DR",
-                    "C": "A",
-                    "J": "A",
-                    "LControl": "A",
-                    "V": "B",
-                    "L": "B",
-                    "LAlt": "B",
-                    "LShift": "X",
-                    "Z": "Y",
-                    "Space": "LB",
-                    "X": "RB",
-                    "1": "START",
-                    "NumpadEnter": "START",
-                    "5": "SELECT"
-                },
-                {
                     "R": "DU",
                     "F": "DD",
                     "D": "DL",
@@ -45,7 +26,26 @@
                     "Q": "LB",
                     "K": "RB",
                     "2": "START",
-                    "6": "SELECT"
+                    "6": "SELECT",
+                    "J": "LT",
+                    "L": "RT"
+                },
+                {
+                    "Up": "DU",
+                    "Down": "DD",
+                    "Left": "DL",
+                    "Right": "DR",
+                    "C": "LT",
+                    "LControl": "A",
+                    "V": "RT",
+                    "LAlt": "B",
+                    "LShift": "X",
+                    "Z": "Y",
+                    "Space": "LB",
+                    "X": "RB",
+                    "1": "START",
+                    "NumpadEnter": "START",
+                    "5": "SELECT"
                 }
             ]
         }

@@ -26,6 +26,7 @@ class Program {
 
     defaultArgs        := []
     ignoreEXEs         := []
+    ignoreShownEXEs    := []
     allowQuickAccess   := false
     allowHungCheck     := true
     allowPause         := true
@@ -34,6 +35,7 @@ class Program {
     requireInternet    := false
     requireFullscreen  := false
     overlayActivateFix := false
+    delayLaunch        := 0
     keyboardMode       := ""
 
     pauseOrder    := []
@@ -61,6 +63,7 @@ class Program {
     fullscreenDelay      := 2500
     mouseMoveDelay       := 3500
     checkPropertiesDelay := 3000
+    missingWindowDelay   := 30000
 
     ; if waiting on check of program relaunching
     _waitingExistTimer       := false
@@ -117,6 +120,8 @@ class Program {
         this.postLaunchDelay      := (exeConfig.Has("postLaunchDelay"))      ? exeConfig["postLaunchDelay"]      : this.postLaunchDelay
         this.fullscreenDelay      := (exeConfig.Has("fullscreenDelay"))      ? exeConfig["fullscreenDelay"]      : this.fullscreenDelay
         this.mouseMoveDelay       := (exeConfig.Has("mouseMoveDelay"))       ? exeConfig["mouseMoveDelay"]       : this.mouseMoveDelay
+        this.delayLaunch          := (exeConfig.Has("delayLaunch"))          ? exeConfig["delayLaunch"]          : this.delayLaunch
+        this.missingWindowDelay   := (exeConfig.Has("missingWindowDelay"))   ? exeConfig["missingWindowDelay"]   : this.missingWindowDelay
         this.checkPropertiesDelay := (exeConfig.Has("checkPropertiesDelay")) ? exeConfig["checkPropertiesDelay"] : this.checkPropertiesDelay
         this.aspectRatio := (exeConfig.Has("aspectRatio")) ? exeConfig["aspectRatio"] : this.aspectRatio
 
@@ -203,6 +208,12 @@ class Program {
         else if (exeConfig.Has("ignoreEXE")) {
             this.ignoreEXEs := Type(exeConfig["ignoreEXE"]) = "Array" ? exeConfig["ignoreEXE"] : [exeConfig["ignoreEXE"]]
         }
+        if (exeConfig.Has("ignoreShownEXEs")) {
+            this.ignoreShownEXEs := Type(exeConfig["ignoreShownEXEs"]) = "Array" ? exeConfig["ignoreShownEXEs"] : [exeConfig["ignoreShownEXEs"]]
+        }
+        else if (exeConfig.Has("ignoreShownEXE")) {
+            this.ignoreShownEXEs := Type(exeConfig["ignoreShownEXE"]) = "Array" ? exeConfig["ignoreShownEXE"] : [exeConfig["ignoreShownEXE"]]
+        }
 
         foundCMD := false
         foundTerminal := false
@@ -220,6 +231,15 @@ class Program {
             this.ignoreEXEs.Push("WindowsTerminal.exe")
         } else if (!foundCMD && foundTerminal) {
             this.ignoreEXEs.Push("cmd.exe")
+        }
+
+        ; always ignore explorer
+        this.ignoreEXEs.Push("explorer.exe")
+
+        for iEXE in this.ignoreEXEs {
+            if (!inArray(iEXE, this.ignoreShownEXEs)) {
+                this.ignoreShownEXEs.Push(iEXE)
+            }
         }
 
         ; parse default args
@@ -315,6 +335,18 @@ class Program {
 
         restoreHotkeys := this.hotkeys
         this.hotkeys := Map()
+        for key, val in restoreHotkeys {
+            currVal := Map()
+            for key2, val2 in val {
+                if (StrLower(key2) = "vinput" || SubStr(StrLower(key2), 1, 5) = "block") {
+                    currVal[key2] := val2
+                } 
+            }
+
+            if (currVal.Count > 0) {
+                this.hotkeys[key] := currVal
+            }
+        }
         
         writeLog(this.id . " launching...", "PROGRAM")
 
@@ -370,6 +402,20 @@ class Program {
         }
 
         writeLog(this.id . " running program (args: " . toString(this._launchArgs) . ")...", "PROGRAM")
+
+        if (this.delayLaunch > 0) {
+            Sleep(this.delayLaunch)
+
+            if (this.shouldExit) {
+                writeLog(this.id . " exiting...", "PROGRAM")
+                globalStatus["currProgram"]["launching"] := false
+                this.launching := false
+
+                Critical(restoreCritical)
+                resetLoadScreen()
+                return
+            } 
+        }
 
         ; if launch returns false -> assume failed
         if (this._launch(this._launchArgs*) = false) {
@@ -974,10 +1020,7 @@ class Program {
             ; if window exists -> stop checking
             if (this.getHWND() || !this.exists() || this.shouldExit) {
                 this._waitingWindowTimer := false
-                if (loopCount > 15) {
-                    resetLoadScreen()
-                }
-
+                resetLoadScreen()
                 return
             }
 
@@ -985,22 +1028,7 @@ class Program {
             if (loopCount = 15) {            
                 setLoadScreen("Waiting for " . this.name . "...")
             }
-            ; ; at 20s mark -> reset program
-            ; else if (loopCount > 19) {
-            ;     this._waitingWindowTimer := false
-
-            ;     restoreCritical := A_IsCritical
-            ;     Critical("On")
-
-            ;     this.exit(false)
-            ;     Sleep(500)
-            ;     this.launch(ObjDeepClone(this._launchArgs)*)
-
-            ;     Critical(restoreCritical)
-            ;     return
-            ; }
-            ; at 30s mark -> exit program
-            else if (loopCount > 30) {
+            else if (loopCount > (this.missingWindowDelay / 1000)) {
                 this._waitingWindowFailed := true
                 this._waitingWindowTimer := false
                 return
@@ -1253,7 +1281,7 @@ class Program {
 
         Critical(restoreCritical)
 
-        Sleep(50)
+        Sleep(100)
         this.checkFullscreen()
     }
     _fullscreen() {
@@ -1617,7 +1645,6 @@ class Program {
                                 Sleep(100)
                             }
 
-
                             ; big assumption time - no exe without a proper name is worth saving
                             if (!currName) {
                                 this._currPIDList.RemoveAt(1)
@@ -1836,6 +1863,7 @@ class Program {
         }
 
         toIgnore := ObjDeepClone(this.ignoreEXEs)
+        toIgnoreShown := ObjDeepClone(this.ignoreShownEXEs)
         ; ignore the launcher exe so not caught by _getEXE
         if (launcherEXE != "") {
             toIgnore.Push(launcherEXE)
@@ -1851,11 +1879,11 @@ class Program {
         }
         ; get the shown exe for a non-background program
         else if (this._currShownEXE = "" || !ProcessExist(this._currShownEXE) || !WinShown("ahk_exe " this._currShownEXE)) {
-            if (WinShown((IsInteger(this._currEXE) ? "ahk_pid " : "ahk_exe ") . this._currEXE)) {
+            if (!inArray(this._currEXE, toIgnoreShown) && WinShown((IsInteger(this._currEXE) ? "ahk_pid " : "ahk_exe ") . this._currEXE)) {
                 this._currShownEXE := this._currEXE
             }
             else {
-                this._currShownEXE := this._getEXE(true, toIgnore)
+                this._currShownEXE := this._getEXE(true, toIgnoreShown)
             }
         }
 
@@ -1968,7 +1996,7 @@ class Program {
 
                     ; the pid can sometimes be something without a title (ie. "System Idle Process")
                     ; this is worst case scenario - just return PID
-                    if (processName != "eb4a1cf3-5c16-4659-8db0-2f4918747197") {
+                    if (processName != "eb4a1cf3-5c16-4659-8db0-2f4918747197" && !inArray(processName, ignoreEXE)) {
                         return (processName != "") ? processName : pid
                     }
                 }

@@ -1,4 +1,8 @@
 class RetroArchEmulator extends Emulator {
+    core := ""
+    enableDelfinovin := false
+    enableSinden := false
+
     _launch(args*) {
         retArgs := []
         if (this.HasOwnProp("core") && this.core != "") {
@@ -9,9 +13,12 @@ class RetroArchEmulator extends Emulator {
             retArgs.Push(args*)
         }
 
-        ; TODO - come up with way to start/stopdelfinovin in config
-        if (StrLower(this.console) = "n64") {
-            startDelfinovin()
+        if (this.enableDelfinovin) {
+            try startDelfinovin()
+        }
+
+        if (this.enableSinden) {
+            try startSinden()
         }
 
         super._launch(retArgs*)
@@ -19,6 +26,7 @@ class RetroArchEmulator extends Emulator {
     
     _postExit() {
         stopDelfinovin()
+        stopSinden()
     }
 
     _fullscreen() {
@@ -26,39 +34,6 @@ class RetroArchEmulator extends Emulator {
         this.send("{Enter}")
         this.send("{Alt up}")
     }
-
-    ; _pause() {
-    ;     this.send("p", 150)
-    ; }
-
-    ; _resume() {
-    ;     this._pause()
-    ; }
-    
-    ; _saveState(slot) {
-    ;     this.send("{F2}")
-    ; }
-
-    ; _loadState(slot) {
-    ;     this.send("{F4}")
-    ; }
-
-    ; _reset() {
-    ;     this.send("h")
-    ; }
-
-    ; _fastForward() {
-    ;     this.send("{Space}")
-    ; }
-
-    ; _rewind() {
-    ;     if (this.rewinding) {
-    ;         this.send("{r up}")
-    ;     }
-    ;     else {
-    ;         this.send("{r down}")
-    ;     }
-    ; }
 
     ; custom function
     menu() {

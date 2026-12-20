@@ -31,13 +31,14 @@
             "buttonTime": 0,
             "blockKeyboard": true,
             "blockMouse": true,
+            "Escape": "program.exit",
             "[REPEAT]Up|R": "gui.up",
             "[REPEAT]Down|F": "gui.down",
             "[REPEAT]Left|D": "gui.left",
             "[REPEAT]Right|G": "gui.right",
             "TAB|P": "pausemenu",
             "LAlt|S": "gui.back",
-            "LControl|A": {
+            "LControl|A|NumpadEnter|1|2": {
                 "down": "gui.select",
                 "up": "gui.unselect"
             }

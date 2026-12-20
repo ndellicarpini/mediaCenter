@@ -1,0 +1,12 @@
+{
+    "id": "pinball",
+    "romDir": "E:\\vPinball\\VisualPinball\\Tables",
+    "romNameIndex": 0,
+
+    "emulators": ["visualpinball"],
+    "extensions": [".vpx"],
+
+    "romVersions": [
+        
+    ]
+}

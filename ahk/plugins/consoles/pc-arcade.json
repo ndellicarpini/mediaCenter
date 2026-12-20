@@ -1,0 +1,44 @@
+{
+    "id": "pc-arcade",
+    "romDir": "C:\\Emulators\\TeknoParrot\\UserProfiles",
+    "romNameIndex": 0,
+
+    "emulators": ["teknoparrot"],
+    "extensions": [".json"],
+
+    "romVersions": [
+        
+    ],
+
+    "romOverrides": [
+        {
+            "romMatch": {
+                "args": [
+                    "bbhhome",
+                    "bbhhdwild",
+                    "bbhworld",
+                    "hotd",
+                    "teknonaomi_hotd2",
+                    "hotd3",
+                    "hotd4elf2",
+                    "timecris",
+                    "timecrs2v5a",
+                    "timecrs3",
+                    "timecrs4",
+                    "tc5",
+                    "vcop",
+                    "vcop2",
+                    "vc3",
+                    "crszone",
+                    "ptblank2",
+                    "ptblank3",
+                    "PointBlankX"
+                ],
+                "matchType": "partial",
+                "multiType": "or"
+            },
+
+            "enableSinden": true
+        }
+    ]
+}

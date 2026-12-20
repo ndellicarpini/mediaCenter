@@ -121,6 +121,15 @@ class KeyboardDevice extends Input {
 
         this._enableKeyboard()
         this._enableMouse()
+
+        try Hotkey("~LAlt", DisableAltMenu)
+        try Hotkey("~LAlt & Space", DisableAltMenu)
+        return
+
+        DisableAltMenu(*) {
+            Send("{Blind}{vkE8}")
+            return
+        }
     }
 
     destroyDevice() {
@@ -131,8 +140,11 @@ class KeyboardDevice extends Input {
         this._forceFirstInput := ""
         this._internalButtons := Map()
 
-        this._disableKeyboard()
+        this._disableKeyboard(true)
         this._disableMouse()
+
+        try Hotkey("~LAlt", "Off")
+        try Hotkey("~LAlt & Space", "Off")
 
         while (this._currVInput.Length > 0) {
             this.initResults["scpBus"].Unplug(this._currVInput.Length)
@@ -141,7 +153,7 @@ class KeyboardDevice extends Input {
     }
 
     getStatus() {
-        global globalStatus                                     
+        global globalStatus     
 
         try {
             currSource := ""
@@ -185,14 +197,6 @@ class KeyboardDevice extends Input {
 
                     this._disableKeyboard()
                     Sleep(100)
-                    
-                    ; reset state of buttons on swapperoni
-                    ; otherwise a button could be released between disable & enable
-                    this._forceFirstInput := ""
-                    this._internalButtons := Map()
-                    for key, _ in this.buttons {
-                        this.buttons[key] := false
-                    }
 
                     this._enableKeyboard()
                 }
@@ -202,26 +206,29 @@ class KeyboardDevice extends Input {
                     this._disableMouse()
                     Sleep(100)
                     
-                    ; reset state of buttons on swapperoni
-                    ; otherwise a button could be released between disable & enable
-                    this._forceFirstInput := ""
-                    this._internalButtons := Map()
-                    for key, _ in this.buttons {
-                        this.buttons[key] := false
-                    }
-                    
                     this._enableMouse()
                 }
 
+                ; uh oh                
+                if (globalStatus["exitThreads"]) {
+                    return Map("buttons", this.buttons, "axis", this.axis)
+                }                  
+
                 ; dont change controller settings when a GUI is open
                 if (globalStatus["currGui"] = "") {
+                    ; reset state of buttons on swapperoni
+                    ; otherwise a button could be released between disable & enable
+                    for key, _ in this._internalButtons {
+                        this._internalButtons[key] := [0]
+                    }
+
                     maxControllers := 0
                     hasVKeyboard := globalStatus["input"]["hotkeys"].Has("keyboard") && globalStatus["input"]["hotkeys"]["keyboard"].Has("vinput")
                     if (hasVKeyboard) {
                         maxControllers := Max(maxControllers, globalStatus["input"]["hotkeys"]["keyboard"]["vinput"].Length)
                     }
 
-                    hasVMouse:= globalStatus["input"]["mouse"].Has("keyboard") && globalStatus["input"]["mouse"]["keyboard"].Has("vinput")
+                    hasVMouse := globalStatus["input"]["mouse"].Has("keyboard") && globalStatus["input"]["mouse"]["keyboard"].Has("vinput")
                     if (hasVMouse) {
                         maxControllers := Max(maxControllers, globalStatus["input"]["mouse"]["keyboard"]["vinput"].Length)
                     }
@@ -309,7 +316,7 @@ class KeyboardDevice extends Input {
         }
     }
 
-    _disableKeyboard() {
+    _disableKeyboard(enableAlt := false) {
         if (this._keyboardID = 0) {
             return
         }

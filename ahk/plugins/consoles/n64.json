@@ -7,6 +7,7 @@
     "extensions": [".z64", ".n64", ".z64.ndd"],
 
     "core": "mupen64plus_next",
+    "enableDelfinovin": true,
 
     "romVersions": [
         

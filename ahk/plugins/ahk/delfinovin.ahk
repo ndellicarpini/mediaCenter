@@ -1,6 +1,10 @@
 startDelfinovin(loopCount := 0) {
     global globalConfig
 
+    if (!globalConfig.Has("Delfinovin") || !globalConfig["Delfinovin"].Has("Path")) {
+        return
+    }
+
     if (loopCount >= 3) {
         return false
     }
@@ -44,9 +48,11 @@ stopDelfinovin() {
         count += 1
     }
 
-    Sleep(1000)
+    if (count >= maxCount) {
+        Sleep(1000)
 
-    if (ProcessExist("Delfinovin.exe")) {
-        ProcessKill("Delfinovin.exe")
+        if (ProcessExist("Delfinovin.exe")) {
+            ProcessKill("Delfinovin.exe")
+        }
     }
 }
